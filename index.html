@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartTools Hub - Free EMI, GST, Age, BMI Calculator & Word Counter | हिंदी & English</title>
+  <meta name="description" content="SmartTools Hub: Free online EMI calculator, GST calculator, age calculator, BMI calculator, and word counter in Hindi and English." />
+  <meta name="keywords" content="SmartTools Hub, EMI calculator, GST calculator India, age calculator, BMI calculator, word counter, hindi tools, english tools" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://YOUR-USERNAME.github.io/smarttools-hub/" />
+  <meta property="og:title" content="SmartTools Hub - Hindi & English Utility Tools" />
+  <meta property="og:description" content="Use free EMI, GST, Age, BMI calculators and Word Counter in Hindi and English." />
+  <meta property="og:url" content="https://YOUR-USERNAME.github.io/smarttools-hub/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SmartTools Hub",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": ["en", "hi"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #14213d;
+      --muted: #5c677d;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --accent: #0f766e;
+      --border: #dbe3ef;
+      --ad-bg: #eef2ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+    .nav-wrap { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+    .lang-btn { background: var(--primary); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .lang-btn:hover { background: var(--primary-dark); }
+    .container { max-width: 1120px; margin: 20px auto; padding: 0 16px; }
+    .ad-box { background: var(--ad-bg); border: 1px dashed #93c5fd; color: #1e3a8a; text-align: center; padding: 14px; border-radius: 10px; margin-bottom: 20px; font-size: 0.9rem; }
+    .grid-main { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .grid-main { grid-template-columns: 1fr; } }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { background: var(--card); border: 1px solid var(--border); padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--text); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; box-shadow: 0 4px 14px rgba(20, 33, 61, 0.04); }
+    h1 { font-size: 1.5rem; margin-bottom: 6px; }
+    .sub { color: var(--muted); margin-bottom: 18px; font-size: 0.95rem; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; }
+    textarea { min-height: 130px; resize: vertical; }
+    .action-btn { background: var(--accent); color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.98rem; }
+    .action-btn:hover { opacity: 0.92; }
+    .result { margin-top: 18px; padding: 14px; background: #f8fafc; border-left: 4px solid var(--primary); border-radius: 8px; font-size: 0.98rem; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .stat { background: #f8fafc; border: 1px solid var(--border); padding: 12px; border-radius: 10px; text-align: center; }
+    .stat strong { display: block; font-size: 1.25rem; color: var(--primary); }
+    footer { max-width: 1120px; margin: 30px auto 24px; padding: 0 16px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" id="brandTitle">SmartTools Hub</div>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">हिंदी में देखें</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="ad-box" id="ad-top-leaderboard">Ad Space - Top Banner (728x90 / Responsive)</div>
+
+    <div class="grid-main">
+      <div>
+        <div class="tabs">
+          <button class="tab-btn active" data-tool="emi" onclick="switchTool('emi', this)">EMI</button>
+          <button class="tab-btn" data-tool="gst" onclick="switchTool('gst', this)">GST</button>
+          <button class="tab-btn" data-tool="age" onclick="switchTool('age', this)">Age</button>
+          <button class="tab-btn" data-tool="bmi" onclick="switchTool('bmi', this)">BMI</button>
+          <button class="tab-btn" data-tool="word" onclick="switchTool('word', this)">Word Counter</button>
+        </div>
+
+        <div class="card">
+          <h1 id="pageHeading">SmartTools Hub - Free Online Utility Tools</h1>
+          <p class="sub" id="pageSub">Fast calculators and text tools in English and Hindi.</p>
+
+          <!-- EMI TOOL -->
+          <div id="tool-emi" class="tool-panel">
+            <div class="field">
+              <label id="lblLoan" for="loanAmt">Loan Amount (INR)</label>
+              <input type="number" id="loanAmt" value="500000" />
+            </div>
+            <div class="field">
+              <label id="lblRate" for="loanRate">Annual Interest Rate (%)</label>
+              <input type="number" step="0.1" id="loanRate" value="8.5" />
+            </div>
+            <div class="field">
+              <label id="lblTenure" for="loanMonths">Tenure (Months)</label>
+              <input type="number" id="loanMonths" value="60" />
+            </div>
+            <button class="action-btn" id="btnCalcEmi" onclick="calcEMI()">Calculate EMI</button>
+            <div class="result" id="resEmi"></div>
+          </div>
+
+          <!-- GST TOOL -->
+          <div id="tool-gst" class="tool-panel" style="display:none;">
+            <div class="field">
+              <label id="lblGstAmt" for="gstAmt">Amount (INR)</label>
+              <input type="number" id="gstAmt" value="10000" />
+            </div>
+            <div class="field">
+              <label id="lblGstRate" for="gstRate">GST Slab (%)</label>
+              <select id="gstRate">
+                <option value="5">5%</option>
+                <option value="12">12%</option>
+                <option value="18" selected>18%</option>
+                <option value="28">28%</option>
+              </select>
+            </div>
+            <button class="action-btn" id="btnCalcGst" onclick="calcGST()">Calculate GST</button>
+            <div class="result" id="resGst"></div>
+          </div>
+
+          <!-- AGE TOOL -->
+          <div id="tool-age" class="tool-panel" style="display:none;">
+            <div class="field">
+              <label id="lblDob" for="dobInput">Date of Birth</label>
+              <input type="date" id="dobInput" value="1998-01-01" />
+            </div>
+            <button class="action-btn" id="btnCalcAge" onclick="calcAge()">Calculate Age</button>
+            <div class="result" id="resAge"></div>
+          </div>
+
+          <!-- BMI TOOL -->
+          <div id="tool-bmi" class="tool-panel" style="display:none;">
+            <div class="field">
+              <label id="lblWeight" for="bmiWeight">Weight (kg)</label>
+              <input type="number" id="bmiWeight" value="70" />
+            </div>
+            <div class="field">
+              <label id="lblHeight" for="bmiHeight">Height (cm)</label>
+              <input type="number" id="bmiHeight" value="172" />
+            </div>
+            <button class="action-btn" id="btnCalcBmi" onclick="calcBMI()">Calculate BMI</button>
+            <div class="result" id="resBmi"></div>
+          </div>
+
+          <!-- WORD COUNTER -->
+          <div id="tool-word" class="tool-panel" style="display:none;">
+            <div class="field">
+              <label id="lblText" for="textArea">Enter English or Hindi Text</label>
+              <textarea id="textArea" oninput="calcWords()" placeholder="Type or paste text here..."></textarea>
+            </div>
+            <div class="stats">
+              <div class="stat"><strong id="statWords">0</strong><span id="lblWords">Words</span></div>
+              <div class="stat"><strong id="statChars">0</strong><span id="lblChars">Characters</span></div>
+              <div class="stat"><strong id="statLines">0</strong><span id="lblLines">Lines</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-box" id="ad-below-tool" style="margin-top:18px;">Ad Space - Below Tool (Responsive)</div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3 id="sideTitle" style="margin-bottom:8px;">Quick Info</h3>
+          <p id="sideText" style="color:var(--muted); font-size:0.92rem;">Switch between English and हिंदी anytime using the top button.</p>
+        </div>
+        <div class="ad-box" id="ad-sidebar" style="margin-top:16px; min-height:220px; display:flex; align-items:center; justify-content:center;">Ad Space - Sidebar</div>
+      </aside>
+    </div>
+  </div>
+
+  <footer>
+    <span id="footerText">SmartTools Hub - Free Online Calculators & Utilities</span>
+  </footer>
+
+  <script>
+    let lang = 'en';
+    const dict = {
+      en: {
+        toggle: 'हिंदी में देखें',
+        heading: 'SmartTools Hub - Free Online Utility Tools',
+        sub: 'Fast calculators and text tools in English and Hindi.',
+        loan: 'Loan Amount (INR)',
+        rate: 'Annual Interest Rate (%)',
+        tenure: 'Tenure (Months)',
+        calcEmi: 'Calculate EMI',
+        gstAmt: 'Amount (INR)',
+        gstRate: 'GST Slab (%)',
+        calcGst: 'Calculate GST',
+        dob: 'Date of Birth',
+        calcAge: 'Calculate Age',
+        weight: 'Weight (kg)',
+        height: 'Height (cm)',
+        calcBmi: 'Calculate BMI',
+        textLbl: 'Enter English or Hindi Text',
+        words: 'Words',
+        chars: 'Characters',
+        lines: 'Lines',
+        sideTitle: 'Quick Info',
+        sideText: 'Switch between English and हिंदी anytime using the top button.',
+        footer: 'SmartTools Hub - Free Online Calculators & Utilities'
+      },
+      hi: {
+        toggle: 'Switch to English',
+        heading: 'SmartTools Hub - निःशुल्क ऑनलाइन टूल्स',
+        sub: 'हिंदी और अंग्रेज़ी में तेज़ कैलकुलेटर और टेक्स्ट टूल्स।',
+        loan: 'लोन राशि (रुपये में)',
+        rate: 'वार्षिक ब्याज दर (%)',
+        tenure: 'अवधि (महीने)',
+        calcEmi: 'EMI निकालें',
+        gstAmt: 'राशि (रुपये में)',
+        gstRate: 'GST स्लैब (%)',
+        calcGst: 'GST निकालें',
+        dob: 'जन्म तिथि',
+        calcAge: 'उम्र निकालें',
+        weight: 'वज़न (किलो)',
+        height: 'लंबाई (सेमी)',
+        calcBmi: 'BMI निकालें',
+        textLbl: 'हिंदी या अंग्रेज़ी टेक्स्ट लिखें या पेस्ट करें',
+        words: 'शब्द',
+        chars: 'अक्षर',
+        lines: 'पंक्तियां',
+        sideTitle: 'त्वरित जानकारी',
+        sideText: 'ऊपर दिए बटन से कभी भी हिंदी और English में बदलें।',
+        footer: 'SmartTools Hub - निःशुल्क ऑनलाइन कैलकुलेटर'
+      }
+    };
+
+    function toggleLang() {
+      lang = lang === 'en' ? 'hi' : 'en';
+      document.documentElement.lang = lang;
+      const t = dict[lang];
+      document.getElementById('langToggle').textContent = t.toggle;
+      document.getElementById('pageHeading').textContent = t.heading;
+      document.getElementById('pageSub').textContent = t.sub;
+      document.getElementById('lblLoan').textContent = t.loan;
+      document.getElementById('lblRate').textContent = t.rate;
+      document.getElementById('lblTenure').textContent = t.tenure;
+      document.getElementById('btnCalcEmi').textContent = t.calcEmi;
+      document.getElementById('lblGstAmt').textContent = t.gstAmt;
+      document.getElementById('lblGstRate').textContent = t.gstRate;
+      document.getElementById('btnCalcGst').textContent = t.calcGst;
+      document.getElementById('lblDob').textContent = t.dob;
+      document.getElementById('btnCalcAge').textContent = t.calcAge;
+      document.getElementById('lblWeight').textContent = t.weight;
+      document.getElementById('lblHeight').textContent = t.height;
+      document.getElementById('btnCalcBmi').textContent = t.calcBmi;
+      document.getElementById('lblText').textContent = t.textLbl;
+      document.getElementById('lblWords').textContent = t.words;
+      document.getElementById('lblChars').textContent = t.chars;
+      document.getElementById('lblLines').textContent = t.lines;
+      document.getElementById('sideTitle').textContent = t.sideTitle;
+      document.getElementById('sideText').textContent = t.sideText;
+      document.getElementById('footerText').textContent = t.footer;
+      calcEMI(); calcGST(); calcAge(); calcBMI();
+    }
+
+    function switchTool(name, btn) {
+      document.querySelectorAll('.tool-panel').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tool-' + name).style.display = 'block';
+      btn.classList.add('active');
+    }
+
+    function calcEMI() {
+      const P = parseFloat(document.getElementById('loanAmt').value) || 0;
+      const annualR = parseFloat(document.getElementById('loanRate').value) || 0;
+      const n = parseInt(document.getElementById('loanMonths').value, 10) || 1;
+      const r = annualR / 12 / 100;
+      const emi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const totalPay = emi * n;
+      const totalInt = totalPay - P;
+      document.getElementById('resEmi').innerHTML = lang === 'hi'
+        ? `मासिक EMI: <strong>₹${Math.round(emi).toLocaleString('en-IN')}</strong> | कुल ब्याज: ₹${Math.round(totalInt).toLocaleString('en-IN')} | कुल भुगतान: ₹${Math.round(totalPay).toLocaleString('en-IN')}`
+        : `Monthly EMI: <strong>₹${Math.round(emi).toLocaleString('en-IN')}</strong> | Total Interest: ₹${Math.round(totalInt).toLocaleString('en-IN')} | Total Payment: ₹${Math.round(totalPay).toLocaleString('en-IN')}`;
+    }
+
+    function calcGST() {
+      const amt = parseFloat(document.getElementById('gstAmt').value) || 0;
+      const rate = parseFloat(document.getElementById('gstRate').value) || 0;
+      const gst = (amt * rate) / 100;
+      const total = amt + gst;
+      document.getElementById('resGst').innerHTML = lang === 'hi'
+        ? `GST (${rate}%): <strong>₹${gst.toFixed(2)}</strong> (CGST: ₹${(gst/2).toFixed(2)}, SGST: ₹${(gst/2).toFixed(2)}) | कुल राशि: <strong>₹${total.toFixed(2)}</strong>`
+        : `GST (${rate}%): <strong>₹${gst.toFixed(2)}</strong> (CGST: ₹${(gst/2).toFixed(2)}, SGST: ₹${(gst/2).toFixed(2)}) | Total: <strong>₹${total.toFixed(2)}</strong>`;
+    }
+
+    function calcAge() {
+      const val = document.getElementById('dobInput').value;
+      if (!val) return;
+      const dob = new Date(val);
+      const now = new Date();
+      let years = now.getFullYear() - dob.getFullYear();
+      let months = now.getMonth() - dob.getMonth();
+      let days = now.getDate() - dob.getDate();
+      if (days < 0) {
+        months -= 1;
+        days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+      document.getElementById('resAge').innerHTML = lang === 'hi'
+        ? `आपकी उम्र: <strong>${years} वर्ष, ${months} महीने, ${days} दिन</strong>`
+        : `Your Age: <strong>${years} Years, ${months} Months, ${days} Days</strong>`;
+    }
+
+    function calcBMI() {
+      const w = parseFloat(document.getElementById('bmiWeight').value) || 0;
+      const hCm = parseFloat(document.getElementById('bmiHeight').value) || 1;
+      const hM = hCm / 100;
+      const bmi = w / (hM * hM);
+      let statusEn = 'Normal', statusHi = 'सामान्य';
+      if (bmi < 18.5) { statusEn = 'Underweight'; statusHi = 'कम वज़न'; }
+      else if (bmi >= 25 && bmi < 30) { statusEn = 'Overweight'; statusHi = 'अधिक वज़न'; }
+      else if (bmi >= 30) { statusEn = 'Obese'; statusHi = 'मोटापा'; }
+      document.getElementById('resBmi').innerHTML = lang === 'hi'
+        ? `BMI: <strong>${bmi.toFixed(1)}</strong> (${statusHi})`
+        : `BMI: <strong>${bmi.toFixed(1)}</strong> (${statusEn})`;
+    }
+
+    function calcWords() {
+      const txt = document.getElementById('textArea').value;
+      const trimmed = txt.trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+      const lines = txt ? txt.split(/
+||
+/).length : 0;
+      document.getElementById('statWords').textContent = words;
+      document.getElementById('statChars').textContent = txt.length;
+      document.getElementById('statLines').textContent = lines;
+    }
+
+    calcEMI(); calcGST(); calcAge(); calcBMI(); calcWords();
+  </script>
+</body>
+</html>
